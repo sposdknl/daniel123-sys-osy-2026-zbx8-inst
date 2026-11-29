@@ -103,15 +103,6 @@ V Latest data hosta `sposdk.cz` je vidět, že TLS certifikát vyprší za 159 d
 
 Výpis `systemctl status` ukazuje běžící a povolené služby Zabbix Agent 2 a Apache a úspěšný start Zabbix serveru.
 
-## Řešení potíží
-
-- Chyba při `apt-get`/`wget`: ověřte síť a DNS ve VM, pak `vagrant provision`.
-- Web není dostupný: `sudo systemctl status apache2 php*-fpm`, `sudo apache2ctl configtest`.
-- Server neběží: `sudo tail /var/log/zabbix/zabbix_server.log`.
-- Agent: `sudo journalctl -u zabbix-agent2`, konfigurace `/etc/zabbix/zabbix_agent2.conf`.
-- `sposdk.cz` bez dat: ověřte přístup VM na `sposdk.cz:443` a `/usr/local/libexec/zabbix/sposdk-cert-days.sh`.
-- Apache při startu vypíše upozornění `AH00558` o chybějícím `ServerName`; je to jen varování a web funguje.
-
 ## Zdroje
 
 - [Zabbix 8.0 – instalace z balíčků](https://www.zabbix.com/documentation/8.0/en/manual/installation/install/packages)
